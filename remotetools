@@ -1,0 +1,68 @@
+#!/bin/bash
+
+while true; do
+  clear
+  echo "======================================"
+  echo "        REMOTE CONNECTION TOOLS"
+  echo "======================================"
+  echo "1) SSH"
+  echo "2) Telnet"
+  echo "3) FTP"
+  echo "4) SFTP"
+  echo "5) SCP"
+  echo "6) Netcat"
+  echo "7) Exit"
+  echo "--------------------------------------"
+  read -p "Pilih menu [1-7]: " menu
+
+  case $menu in
+    1)
+      read -p "Username: " user
+      read -p "Target IP / Host: " host
+      read -p "Port (default 22): " port
+      port=${port:-22}
+      ssh -p $port $user@$host
+      ;;
+    2)
+      read -p "Target IP / Host: " host
+      read -p "Port (default 23): " port
+      port=${port:-23}
+      telnet $host $port
+      ;;
+    3)
+      read -p "Target IP / Host: " host
+      read -p "Port (default 21): " port
+      port=${port:-21}
+      ftp $host $port
+      ;;
+    4)
+      read -p "Username: " user
+      read -p "Target IP / Host: " host
+      read -p "Port (default 22): " port
+      port=${port:-22}
+      sftp -P $port $user@$host
+      ;;
+    5)
+      read -p "File source (local): " source
+      read -p "Username: " user
+      read -p "Target IP / Host: " host
+      read -p "Destination path: " dest
+      scp $source $user@$host:$dest
+      ;;
+    6)
+      read -p "Target IP / Host: " host
+      read -p "Port: " port
+      nc $host $port
+      ;;
+    7)
+      echo "Keluar..."
+      exit 0
+      ;;
+    *)
+      echo "Pilihan tidak valid!"
+      sleep 1
+      ;;
+  esac
+
+  read -p "Tekan ENTER untuk kembali ke menu..."
+done
